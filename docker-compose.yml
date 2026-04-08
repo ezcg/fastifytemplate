@@ -1,0 +1,46 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_HOST: db
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-uroot", "-proot_password"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - db_data:/var/lib/mysql
+
+  fastify:
+    container_name: fastify
+    hostname: fastify
+    depends_on:
+      db:
+        condition: service_healthy
+    build:
+      context: .
+      dockerfile: Dockerfile.ubuntu
+    working_dir: /var/app/current
+    env_file:
+      - ./.env
+    environment:
+      MYSQL_HOST: db
+      MYSQL_PORT: 3306
+    ports:
+      - "${NODEJS_HOST_PORT}:${NODEJS_CONTAINER_PORT}"
+      - "${NODEJS_HOST_DEBUG_PORT}:${NODEJS_CONTAINER_DEBUG_PORT}"
+    stdin_open: true
+    tty: true
+    volumes:
+      - .:/var/app/current
+      - fastify_node_modules:/var/app/current/node_modules
+
+volumes:
+  db_data:
+  fastify_node_modules:
