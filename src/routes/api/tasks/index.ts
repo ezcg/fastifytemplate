@@ -10,7 +10,7 @@ import {
   QueryTaskPaginationSchema,
   TaskPaginationResultSchema
 } from '../../../schemas/tasks.js'
-import path from 'node:path'
+import * as path from 'node:path'
 import { stringify } from 'csv-stringify'
 import { createGzip } from 'node:zlib'
 
@@ -71,7 +71,7 @@ const plugin: FastifyPluginAsyncTypebox = async (fastify) => {
         tags: ['Tasks']
       }
     },
-    async function (request, reply) {
+    async (request, reply) => {
       const newTask = {
         ...request.body,
         author_id: request.session.user.id,

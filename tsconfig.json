@@ -1,6 +1,9 @@
 {
   "extends": "fastify-tsconfig",
+  "moduleResolution": "node",
   "compilerOptions": {
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
     "outDir": "dist",
     "rootDir": "src",
   },

@@ -1,12 +1,13 @@
 import { ReturnType } from 'typebox'
 import { FastifyInstance } from 'fastify'
 import fp from 'fastify-plugin'
-import fs from 'fs'
+import * as fs from 'fs'
 import { pipeline } from 'node:stream/promises'
 import * as crypto from 'node:crypto'
-import fastifyMultipart from '../external/multipart.js'
+import * as fastifyMultipart from '../external/multipart.js'
+import { MultipartFile } from '@fastify/multipart'; // Correct
 import sanitize from 'sanitize-filename'
-import path from 'node:path'
+import * as path from 'node:path'
 
 declare module 'fastify' {
   export interface FastifyInstance {
@@ -22,7 +23,7 @@ function createFileManager (fastify: FastifyInstance) {
       }
     },
 
-    async upload (file: fastifyMultipart.MultipartFile, destPath: string) {
+    async upload (file: MultipartFile, destPath: string) {
       await pipeline(file.file, fs.createWriteStream(destPath))
     },
 
