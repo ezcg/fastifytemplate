@@ -39,7 +39,6 @@ services:
     tty: true
     volumes:
       - .:/var/app/current
-      - fastify_node_modules:/var/app/current/node_modules
 
 volumes:
   db_data:

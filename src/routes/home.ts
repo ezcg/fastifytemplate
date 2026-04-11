@@ -3,7 +3,7 @@ import {
   Type
 } from '@fastify/type-provider-typebox'
 
-const plugin: FastifyPluginAsyncTypebox = async (fastify) => {
+const plugin: FastifyPluginAsyncTypebox = (fastify) => {
   fastify.get(
     '/',
     {
@@ -15,8 +15,8 @@ const plugin: FastifyPluginAsyncTypebox = async (fastify) => {
         }
       }
     },
-    async function () {
-      return { message: 'Welcome to the official fastify demo!' }
+    () => {
+      return { message: 'Welcome!' }
     }
   )
 }

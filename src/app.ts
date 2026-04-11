@@ -4,7 +4,7 @@
 
 import * as path from 'node:path'
 import fastifyAutoload from '@fastify/autoload'
-//import fastifyStatic from '@fastify/static'
+// import fastifyStatic from '@fastify/static'
 import { FastifyError, FastifyInstance, FastifyPluginOptions } from 'fastify'
 
 export default async function serviceApp (

@@ -6,7 +6,7 @@ export default async function (fastify: FastifyInstance) {
       return
     }
 
-    if (false && !request.session.user) {
+    if (!request.session.user) {
       reply.unauthorized('You must be authenticated to access this route.')
     }
   })

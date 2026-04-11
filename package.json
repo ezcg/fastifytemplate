@@ -11,7 +11,7 @@
     "start": "npm run build && node dist/server.js",
     "build": "tsc",
     "watch": "tsc -w",
-    "dev": "tsx --env-file=.env ./src/server.ts",
+    "dev": "tsx watch --env-file=.env ./src/server.ts",
     "test": "npm run db:seed && c8 npm run test:run",
     "test:run": "glob -c \"tsx --test\" \"./test/**/*.ts\"",
     "lint": "eslint --ignore-pattern=dist",
