@@ -1,8 +1,8 @@
 services:
-  db:
+  fastdb:
     image: mysql:8.4
     environment:
-      MYSQL_HOST: db
+      MYSQL_HOST: fastdb
       MYSQL_ROOT_PASSWORD: root_password
       MYSQL_DATABASE: ${MYSQL_DATABASE}
       MYSQL_USER: ${MYSQL_USER}
@@ -21,7 +21,7 @@ services:
     container_name: fastify
     hostname: fastify
     depends_on:
-      db:
+      fastdb:
         condition: service_healthy
     build:
       context: .
@@ -30,7 +30,7 @@ services:
     env_file:
       - ./.env
     environment:
-      MYSQL_HOST: db
+      MYSQL_HOST: fastdb
       MYSQL_PORT: 3306
     ports:
       - "${NODEJS_HOST_PORT}:${NODEJS_CONTAINER_PORT}"
